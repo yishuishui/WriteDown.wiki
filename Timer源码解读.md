@@ -227,10 +227,10 @@
 
 全文总结:<br>
 	（1）创建Timer定时器，有4个构造函数，默认会设置一个“Timer-自增数字”的名字。其他构造函数可以设置名字、设置守护线程。<br>
-	（2）每个Timer中包含了一个TimerThread，也就是说一个定时器就是一个线程。<br>
+	（2）每个Timer中包含了一个TimerThread，也就是说一个定时器就是一个线程。
              每个Timer中还包含了一个TaskQueue，从上面我们知道这个Queue就是装着TimerTask的对象。<br>
 	（3）在调用schedule/scheduleAtFixedRate的时候,会将这些参数放到自定义的TimerTask对象中，然后丢到Queue中。<br>
-        （4）在TimerThread进行调度任务的时候，会取到队列中的每一个任务，然后阻塞任务知道执行完成。<br>
+        （4）在TimerThread进行调度任务的时候，会取到队列中的每一个任务，然后阻塞任务知道执行完成。
              如果是周期性任务，会重新包装成task放到Queue中。否则执行完成，退出线程了。<br>
-	（5）mainLoop方法忽略了线程中断异常。当 wait 方法中断异常的时候，是不起作用的。<br>
-             mainLoop方法值只捕获线程中断异常，如果发生了其他异常，整个 Timer 就会停止。<br>
+	（5）mainLoop方法忽略了线程中断异常。当 wait 方法中断异常的时候，是不起作用的。
+             mainLoop方法值只捕获线程中断异常，如果发生了其他异常，整个 Timer 就会停止。
