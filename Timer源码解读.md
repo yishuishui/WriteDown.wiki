@@ -1,17 +1,13 @@
 > 定时器Timer类是一个最基础的定时调度任务的类。
 
-这个类的参数有以下几个：
-
-//定时器任务队列，上面的定时器线程就是从这个队列中取任务来执行。有新任务需要加入也是放到这个队列中
+这个类的参数有以下几个：<br>
+//定时器任务队列，上面的定时器线程就是从这个队列中取任务来执行。有新任务需要加入也是放到这个队列中<br>
   private final TaskQueue queue = new TaskQueue();
+//定时器线程，负责调度定时器任务<br>
+  private final TimerThread thread = new TimerThread(queue);<br>
 
-//定时器线程，负责调度定时器任务
-
-  private final TimerThread thread = new TimerThread(queue);
-    
-默认的构造函数有以下几个：
-
-（1）
+默认的构造函数有以下几个：<br>
+（1）无参数构造函数
 ``` java
    	 public Timer() {
        	 this("Timer-" + serialNumber());
@@ -25,8 +21,8 @@
 	return nextSerialNumber.getAndIncrement();
 	}
 ```
-	原来这个serialNumber就是一个自增的数据，这个调用了AtomicInteger类来实现技术的。
-	这个设置为静态，说明我们在用户代码中假如创建多个定时器，也能保证每个定时器能得到一个独一无二的、递增的序列号。
+原来这个serialNumber就是一个自增的数据，这个调用了AtomicInteger类来实现技术的。
+这个设置为静态，说明我们在用户代码中假如创建多个定时器，也能保证每个定时器能得到一个独一无二的、递增的序列号。<br>
 	（2）这个构造函数可以用户自定义线程名称
 ```java
 	      public Timer(String name) {
@@ -40,7 +36,7 @@
 		this("Timer-" + serialNumber(), isDaemon);
 	    }
 ```
-	 （4）这个构造函数可以设置名字和设置守护线程
+（4）这个构造函数可以设置名字和设置守护线程
 ```java
 		public Timer(String name, boolean isDaemon) {
 		thread.setName(name);
@@ -48,9 +44,9 @@
 		thread.start();
 	    }
 ```
-	 *小结：创建了定时器对象，在构造函数中会帮我们启动线程的。接下来就是我们调用schedule函数来调度任务。
--------------------------------------------------------------------------------------------------------------------
- 	 接着，我们来看一下schedule这个方法，有哪些方法和参数。
+    小结：创建了定时器对象，在构造函数中会帮我们启动线程的。接下来就是我们调用schedule函数来调度任务。<br>
+
+接着，我们来看一下schedule这个方法，有哪些方法和参数。
   	（1）这个方法就是提交一个任务，并告诉线程多久以后执行。只执行一次任务
 ```java
 	      public void schedule(TimerTask task, long delay) {
@@ -223,12 +219,13 @@
 	    }
 	}
 ```
+
 总结：在我们创建Timer对象的时候，其实就启动了TimerThread线程。在我们调用schedule或者scheduleAtFixedRate时候，
-             我们将我们的任务（也就是Runnable对象）包装成TimerTask对象，以及延迟参数和周期参数传递进task队列中。
-             这样TimerThread在执行任务的时候拿到这个任务的这些参数，从而判断是一次性任务还是周期性任务（通过period是否为0），
-             然后继续将任务添加到Queue中。每次去Queue中去任务的时候，都是取最小的任务，也就是离当前时间最近的任务进行处理。
--------------------------------------------------------------------------------------------------------------------
-	##总结
+      我们将我们的任务（也就是Runnable对象）包装成TimerTask对象，以及延迟参数和周期参数传递进task队列中。
+      这样TimerThread在执行任务的时候拿到这个任务的这些参数，从而判断是一次性任务还是周期性任务（通过period是否为0），
+      然后继续将任务添加到Queue中。每次去Queue中去任务的时候，都是取最小的任务，也就是离当前时间最近的任务进行处理。
+
+总结
 	（1）创建Timer定时器，有4个构造函数，默认会设置一个“Timer-自增数字”的名字。其他构造函数可以设置名字、设置守护线程。
 	（2）每个Timer中包含了一个TimerThread，也就是说一个定时器就是一个线程。
              每个Timer中还包含了一个TaskQueue，从上面我们知道这个Queue就是装着TimerTask的对象。
