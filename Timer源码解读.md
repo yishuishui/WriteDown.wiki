@@ -220,12 +220,12 @@
 	}
 ```
 
-总结：在我们创建Timer对象的时候，其实就启动了TimerThread线程。在我们调用schedule或者scheduleAtFixedRate时候，
+小结：在我们创建Timer对象的时候，其实就启动了TimerThread线程。在我们调用schedule或者scheduleAtFixedRate时候，
       我们将我们的任务（也就是Runnable对象）包装成TimerTask对象，以及延迟参数和周期参数传递进task队列中。
       这样TimerThread在执行任务的时候拿到这个任务的这些参数，从而判断是一次性任务还是周期性任务（通过period是否为0），
       然后继续将任务添加到Queue中。每次去Queue中去任务的时候，都是取最小的任务，也就是离当前时间最近的任务进行处理。<br>
 
-总结
+全文总结:<br>
 	（1）创建Timer定时器，有4个构造函数，默认会设置一个“Timer-自增数字”的名字。其他构造函数可以设置名字、设置守护线程。
 	（2）每个Timer中包含了一个TimerThread，也就是说一个定时器就是一个线程。
              每个Timer中还包含了一个TaskQueue，从上面我们知道这个Queue就是装着TimerTask的对象。
