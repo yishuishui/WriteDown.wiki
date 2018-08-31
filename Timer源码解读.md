@@ -2,10 +2,13 @@
 
 这个类的参数有以下几个：<br>
 //定时器任务队列，上面的定时器线程就是从这个队列中取任务来执行。有新任务需要加入也是放到这个队列中<br>
+```java
   private final TaskQueue queue = new TaskQueue();
+```
 //定时器线程，负责调度定时器任务<br>
-  private final TimerThread thread = new TimerThread(queue);<br>
-
+```java
+  private final TimerThread thread = new TimerThread(queue);
+```
 默认的构造函数有以下几个：<br>
 （1）无参数构造函数
 ``` java
@@ -23,7 +26,7 @@
 ```
 原来这个serialNumber就是一个自增的数据，这个调用了AtomicInteger类来实现技术的。
 这个设置为静态，说明我们在用户代码中假如创建多个定时器，也能保证每个定时器能得到一个独一无二的、递增的序列号。<br>
-	（2）这个构造函数可以用户自定义线程名称
+（2）这个构造函数可以用户自定义线程名称
 ```java
 	      public Timer(String name) {
 		thread.setName(name);
@@ -44,10 +47,10 @@
 		thread.start();
 	    }
 ```
-    小结：创建了定时器对象，在构造函数中会帮我们启动线程的。接下来就是我们调用schedule函数来调度任务。<br>
+>小结：创建了定时器对象，在构造函数中会帮我们启动线程的。接下来就是我们调用schedule函数来调度任务。<br>
 
-接着，我们来看一下schedule这个方法，有哪些方法和参数。
-  	（1）这个方法就是提交一个任务，并告诉线程多久以后执行。只执行一次任务
+接着，我们来看一下schedule这个方法，有哪些方法和参数。<br>
+（1）这个方法就是提交一个任务，并告诉线程多久以后执行。只执行一次任务
 ```java
 	      public void schedule(TimerTask task, long delay) {
 		if (delay < 0)
@@ -55,14 +58,14 @@
 		sched(task, System.currentTimeMillis()+delay, 0);
 	    }
 ```
- 	（2）这个方法提交一个任务，并指定什么日期执行，只执行一次任务
+（2）这个方法提交一个任务，并指定什么日期执行，只执行一次任务
 ```java
 	       public void schedule(TimerTask task, Date time) {
 		sched(task, time.getTime(), 0);
 	    }
  ```
-	（3）这个方法提交一个任务，并指定延长delay时间执行，周期是period
-	```java
+（3）这个方法提交一个任务，并指定延长delay时间执行，周期是period<br>
+```java
 	    public void schedule(TimerTask task, long delay, long period) {
 		if (delay < 0)
 		    throw new IllegalArgumentException("Negative delay.");
@@ -70,8 +73,8 @@
 		    throw new IllegalArgumentException("Non-positive period.");
 		sched(task, System.currentTimeMillis()+delay, -period);
 	    }
-	```
-	（4）这个方法和上面的类似，只是传递的是日期。
+```
+（4）这个方法和上面的类似，只是传递的是日期。
 ```java
 	     public void schedule(TimerTask task, Date firstTime, long period) {
 		if (period <= 0)
@@ -92,35 +95,34 @@
         sched(task, System.currentTimeMillis()+delay, period);
     }
 ```
-	*小结：Timer类提供了定时调度任务的schedule和scheduleAtFixedRate方法，有点区别。
+>小结：Timer类提供了定时调度任务的schedule和scheduleAtFixedRate方法，有点区别。
 ------------------------------------------------------------------------------------------------------------------
-	接下来我们看看这个TimerTask类，看看这个类有啥特殊的？
-	这个TimerThread是一个抽象的类，这个类继承了Thread类。其中抽象方法为：
+接下来我们看看这个TimerTask类，看看这个类有啥特殊的？这个TimerThread是一个抽象的类，这个类继承了Thread类。其中抽象方法为：
 ```java
-			 public abstract void run();
+	public abstract void run();
 ```
-	我们看看这个类中还有其他什么？通过下面几个变量标识线程的不同工作状态，默认值为0.
+我们看看这个类中还有其他什么？通过下面几个变量标识线程的不同工作状态，默认值为0.
 ```java
-		     int state = VIRGIN;
-		     static final int VIRGIN = 0;
-		     static final int SCHEDULED   = 1;
-		     static final int EXECUTED    = 2;
-		     static final int CANCELLED   = 3;
+	int state = VIRGIN;
+	static final int VIRGIN = 0;
+	static final int SCHEDULED   = 1;
+	static final int EXECUTED    = 2;
+	static final int CANCELLED   = 3;
 ```
-	这个类中还有两个和调度相关的变量： long nextExecutionTime;//下一次任务执行时间
-					long period = 0; //任务调度周期，也就是每多长时间调度一次
-	我们看看这个类中还有个取消的方法，这个方法只是将线程状态标识为cannel状态。
+这个类中还有两个和调度相关的变量： long nextExecutionTime;//下一次任务执行时间
+				long period = 0; //任务调度周期，也就是每多长时间调度一次
+我们看看这个类中还有个取消的方法，这个方法只是将线程状态标识为cannel状态。
 ```java
-		       public boolean cancel() {
-			synchronized(lock) {
-			    boolean result = (state == SCHEDULED);
-			    state = CANCELLED;
-			    return result;
-			}
-		    }
+	 public boolean cancel() {
+		synchronized(lock) {
+		 boolean result = (state == SCHEDULED);
+		 state = CANCELLED;
+		 return result;
+		}
+	}
 ```
 ------------------------------------------------------------------------------------------------------------------    
-	下面是定时器调度算法的核心：
+下面是定时器调度算法的核心：
 ```java
 	    private void sched(TimerTask task, long time, long period) {
 		if (time < 0)
@@ -148,9 +150,9 @@
 			queue.notify();
 		}
 	    }
- ```
+```
 -------------------------------------------------------------------------------------------------------------------
-	接着，我们来看看TimerThread中的run方法。
+接着，我们来看看TimerThread中的run方法。
 ```java
 	public void run() {
 	    try {
@@ -164,7 +166,7 @@
 	    }
 	}
  ```
-	这里，我们重点分析mainLoop方法，这个是定时器调度任务的基础。
+这里，我们重点分析mainLoop方法，这个是定时器调度任务的基础。
 ```java
 	private void mainLoop() {
 	    while (true) {
@@ -219,7 +221,6 @@
 	    }
 	}
 ```
-
 小结：在我们创建Timer对象的时候，其实就启动了TimerThread线程。在我们调用schedule或者scheduleAtFixedRate时候，
       我们将我们的任务（也就是Runnable对象）包装成TimerTask对象，以及延迟参数和周期参数传递进task队列中。
       这样TimerThread在执行任务的时候拿到这个任务的这些参数，从而判断是一次性任务还是周期性任务（通过period是否为0），
