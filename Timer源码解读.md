@@ -83,8 +83,8 @@
      }
 ```
 同样的，Timer类还提供了两个scheduleAtFixedRate方法。
-区别在于，schedule 下一次的执行时间点=上一次程序执行完成的时间点+间隔时间 
-而scheduleAtFixedRate 下一次的执行时间点=上一次程序执行完成的开始时间点+间隔时间
+区别在于，schedule 下一次的执行时间点=上一次程序执行完成的时间点+间隔时间.
+而scheduleAtFixedRate 下一次的执行时间点=上一次程序执行完成的开始时间点+间隔时间.
 我们看scheduleAtFixedRate的方法可以看出，传递第三个参数有正反分。
 ``` java
       public void scheduleAtFixedRate(TimerTask task, long delay, long period) {
