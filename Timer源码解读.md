@@ -1,6 +1,6 @@
-> 定时器Timer类是一个最基础的定时调度任务的类。
+### 定时器Timer类是一个最基础的定时调度任务的类。
 
-这个类的参数有以下几个：<br>
+* 这个类的参数有以下几个：<br>
 //定时器任务队列，上面的定时器线程就是从这个队列中取任务来执行。有新任务需要加入也是放到这个队列中<br>
 ```java
   private final TaskQueue queue = new TaskQueue();
@@ -9,7 +9,7 @@
 ```java
   private final TimerThread thread = new TimerThread(queue);
 ```
-默认的构造函数有以下几个：<br>
+* 默认的构造函数有以下几个：<br>
 （1）无参数构造函数
 ``` java
    public Timer() {
@@ -17,7 +17,7 @@
     }
 ```
 这个构造函数调用了另一个构造函数，从而给线程设置一个默认的名字。这个名字就是Timer-加上一个serialNumber();
-我们来看看这个serialNumber()是什么鬼？
+  我们来看看这个serialNumber()是什么鬼？
 ``` java
     private final static AtomicInteger nextSerialNumber = new AtomicInteger(0);
 	 private static int serialNumber() {
@@ -33,7 +33,7 @@
 	thread.start();
     }
  ```
- （3）这个构造函数使用默认的名字和设置守护线程
+（3）这个构造函数使用默认的名字和设置守护线程
 ```java
     public Timer(boolean isDaemon) {
         this("Timer-" + serialNumber(), isDaemon);
@@ -221,12 +221,12 @@
 	    }
 	}
 ```
-小结：在我们创建Timer对象的时候，其实就启动了TimerThread线程。在我们调用schedule或者scheduleAtFixedRate时候，
+### 小结：在我们创建Timer对象的时候，其实就启动了TimerThread线程。在我们调用schedule或者scheduleAtFixedRate时候，
       我们将我们的任务（也就是Runnable对象）包装成TimerTask对象，以及延迟参数和周期参数传递进task队列中。
       这样TimerThread在执行任务的时候拿到这个任务的这些参数，从而判断是一次性任务还是周期性任务（通过period是否为0），
       然后继续将任务添加到Queue中。每次去Queue中去任务的时候，都是取最小的任务，也就是离当前时间最近的任务进行处理。<br>
 
-全文总结:<br>
+### 全文总结:<br>
 	（1）创建Timer定时器，有4个构造函数，默认会设置一个“Timer-自增数字”的名字。其他构造函数可以设置名字、设置守护线程。<br>
 	（2）每个Timer中包含了一个TimerThread，也就是说一个定时器就是一个线程。
              每个Timer中还包含了一个TaskQueue，从上面我们知道这个Queue就是装着TimerTask的对象。<br>
