@@ -124,31 +124,31 @@
 ------------------------------------------------------------------------------------------------------------------    
 下面是定时器调度算法的核心：
 ```java
-	    private void sched(TimerTask task, long time, long period) {
-		if (time < 0)
-		    throw new IllegalArgumentException("Illegal execution time.");
+   private void sched(TimerTask task, long time, long period) {
+	if (time < 0)
+	  throw new IllegalArgumentException("Illegal execution time.");
 
-		//首先检查一下参数
-		if (Math.abs(period) > (Long.MAX_VALUE >> 1))
-		    period >>= 1;
+	//首先检查一下参数
+	if (Math.abs(period) > (Long.MAX_VALUE >> 1))
+	   period >>= 1;
 
-		synchronized(queue) {
-		    if (!thread.newTasksMayBeScheduled)
-			throw new IllegalStateException("Timer already cancelled.");
-		    //每个任务有一把锁，这个锁其实就是一个Object对象
-		    synchronized(task.lock) {
-			if (task.state != TimerTask.VIRGIN) //查看一下工作线程TimerThread的状态是否合法
-			    throw new IllegalStateException(
-				"Task already scheduled or cancelled");
-			task.nextExecutionTime = time;
-			task.period = period;
-			task.state = TimerTask.SCHEDULED;
-		    }
-		    //加入任务到队列中
-		    queue.add(task);
-		    if (queue.getMin() == task) //该取任务了，如果取到当前任务，说明需要执行，立马唤醒！！！
-			queue.notify();
-		}
+	synchronized(queue) {
+	  if (!thread.newTasksMayBeScheduled)
+		throw new IllegalStateException("Timer already cancelled.");
+	  //每个任务有一把锁，这个锁其实就是一个Object对象
+	 synchronized(task.lock) {
+	   if (task.state != TimerTask.VIRGIN) //查看一下工作线程TimerThread的状态是否合法
+		 throw new IllegalStateException(
+		    "Task already scheduled or cancelled");
+		task.nextExecutionTime = time;
+		task.period = period;
+		task.state = TimerTask.SCHEDULED;
+	 }
+	 //加入任务到队列中
+          queue.add(task);
+	  if (queue.getMin() == task) //该取任务了，如果取到当前任务，说明需要执行，立马唤醒！！！
+	   queue.notify();
+	}
 	    }
 ```
 -------------------------------------------------------------------------------------------------------------------
