@@ -146,7 +146,7 @@
 	 }
 	 //加入任务到队列中
           queue.add(task);
-	  if (queue.getMin() == task) //该取任务了，如果取到当前任务，说明需要执行，立马唤醒！！！
+	  if (queue.getMin() == task) //该取任务了，如果取到当前任务，说明需要执行，立马唤醒
 	   queue.notify();
 	}
 	    }
