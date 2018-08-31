@@ -12,75 +12,75 @@
 默认的构造函数有以下几个：<br>
 （1）无参数构造函数
 ``` java
-   	 public Timer() {
-       	 this("Timer-" + serialNumber());
-    	}
+   public Timer() {
+       this("Timer-" + serialNumber());
+    }
 ```
 这个构造函数调用了另一个构造函数，从而给线程设置一个默认的名字。这个名字就是Timer-加上一个serialNumber();
 我们来看看这个serialNumber()是什么鬼？
 ``` java
-	private final static AtomicInteger nextSerialNumber = new AtomicInteger(0);
-	    private static int serialNumber() {
-	return nextSerialNumber.getAndIncrement();
-	}
+    private final static AtomicInteger nextSerialNumber = new AtomicInteger(0);
+	 private static int serialNumber() {
+     return nextSerialNumber.getAndIncrement();
+   }
 ```
 原来这个serialNumber就是一个自增的数据，这个调用了AtomicInteger类来实现技术的。
 这个设置为静态，说明我们在用户代码中假如创建多个定时器，也能保证每个定时器能得到一个独一无二的、递增的序列号。<br>
 （2）这个构造函数可以用户自定义线程名称
 ```java
-	      public Timer(String name) {
-		thread.setName(name);
-		thread.start();
-	    }
+    public Timer(String name) {
+	thread.setName(name);
+	thread.start();
+    }
  ```
  （3）这个构造函数使用默认的名字和设置守护线程
 ```java
-	     public Timer(boolean isDaemon) {
-		this("Timer-" + serialNumber(), isDaemon);
-	    }
+    public Timer(boolean isDaemon) {
+        this("Timer-" + serialNumber(), isDaemon);
+    }
 ```
 （4）这个构造函数可以设置名字和设置守护线程
 ```java
-		public Timer(String name, boolean isDaemon) {
-		thread.setName(name);
-		thread.setDaemon(isDaemon);
-		thread.start();
-	    }
+   public Timer(String name, boolean isDaemon) {
+	thread.setName(name);
+	thread.setDaemon(isDaemon);
+	thread.start();
+    }
 ```
 >小结：创建了定时器对象，在构造函数中会帮我们启动线程的。接下来就是我们调用schedule函数来调度任务。<br>
 
 接着，我们来看一下schedule这个方法，有哪些方法和参数。<br>
 （1）这个方法就是提交一个任务，并告诉线程多久以后执行。只执行一次任务
 ```java
-	      public void schedule(TimerTask task, long delay) {
-		if (delay < 0)
-		    throw new IllegalArgumentException("Negative delay.");
+   public void schedule(TimerTask task, long delay) {
+	if (delay < 0)
+	    throw new IllegalArgumentException("Negative delay.");
 		sched(task, System.currentTimeMillis()+delay, 0);
-	    }
+      }
 ```
 （2）这个方法提交一个任务，并指定什么日期执行，只执行一次任务
 ```java
-	       public void schedule(TimerTask task, Date time) {
-		sched(task, time.getTime(), 0);
-	    }
+    public void schedule(TimerTask task, Date time) {
+        sched(task, time.getTime(), 0);
+    }
  ```
 （3）这个方法提交一个任务，并指定延长delay时间执行，周期是period<br>
 ```java
-	    public void schedule(TimerTask task, long delay, long period) {
-		if (delay < 0)
-		    throw new IllegalArgumentException("Negative delay.");
-		if (period <= 0)
-		    throw new IllegalArgumentException("Non-positive period.");
-		sched(task, System.currentTimeMillis()+delay, -period);
-	    }
+    public void schedule(TimerTask task, long delay, long period) {
+	if (delay < 0)
+            throw new IllegalArgumentException("Negative delay.");
+	if (period <= 0)
+	    throw new IllegalArgumentException("Non-positive period.");
+	sched(task, System.currentTimeMillis()+delay, -period);
+     }
 ```
 （4）这个方法和上面的类似，只是传递的是日期。
 ```java
-	     public void schedule(TimerTask task, Date firstTime, long period) {
-		if (period <= 0)
-		    throw new IllegalArgumentException("Non-positive period.");
-		sched(task, firstTime.getTime(), -period);
-	    }
+     public void schedule(TimerTask task, Date firstTime, long period) {
+	if (period <= 0)
+	    throw new IllegalArgumentException("Non-positive period.");
+	sched(task, firstTime.getTime(), -period);
+     }
 ```
 同样的，Timer类还提供了两个scheduleAtFixedRate方法。
 区别在于，schedule 下一次的执行时间点=上一次程序执行完成的时间点+间隔时间 
