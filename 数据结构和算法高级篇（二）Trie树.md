@@ -2,9 +2,9 @@
 字典树是一种高效的字符串查询结构，其优点在于时间复杂度只和字符串长度相关。
 其缺点是空间浪费严重。相当于拿空间换时间的一种策略。
 *  [208. Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/description/)
+* 字典树的节点定义
 ``` java
-class Trie {
-    private class Node{
+     private class Node{
         private boolean isWord;
         public TreeMap<Character,Node> next;
         public Node(boolean isWord){
@@ -15,13 +15,18 @@ class Trie {
             this(false);
         }
     }
+```
+* 字典树的构造函数
+``` java
+class Trie {
     private Node root;
-    /** Initialize your data structure here. */
+     
     public Trie() {
         root = new Node();
     }
-    
-    /** Inserts a word into the trie. */
+```  
+* 插入字符串
+``` java
     public void insert(String word) {
         Node cur = root;
         for(int i=0;i<word.length();i++){
@@ -34,8 +39,9 @@ class Trie {
         //if(!cur.isWord){
           cur.isWord = true;
     }
-    
-    /** Returns if the word is in the trie. */
+``` 
+* 查询是否存在某一单词
+``` java   
     public boolean search(String word) {
         Node cur =root;
         for(int i=0;i<word.length();i++){
@@ -47,8 +53,9 @@ class Trie {
         }
         return cur.isWord;
     }
-    
-    /** Returns if there is any word in the trie that starts with the given prefix. */
+``` 
+* 判断是否是某一个前缀单词
+``` java  
     public boolean startsWith(String prefix) {
         Node cur = root;
         for(int i = 0;i<prefix.length();i++){
