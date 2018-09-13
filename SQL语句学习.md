@@ -54,14 +54,14 @@
 * 查询所有列：SELECT* FROM stu；
 * 查询指定列：SELECT sid,name,age FROM stu;
 * 条件查询（where子句）：SELECT * FROM stu WHERE sid='s_101' OR sname='lisi';
-* 模糊查询：> SELECT * FROM stu WHERE sname LIKE '_'; 其中——匹配任意字母;<br>
-           > SELECT* FROM stu WHERE sname LIKE'z%';其中%匹配0-n个字母;
+* 模糊查询：> SELECT * FROM stu WHERE sname LIKE '_'; //其中——匹配任意字母;<br>
+           > SELECT* FROM stu WHERE sname LIKE'z%';//其中%匹配0-n个字母;
 * 字段控制查询：去除重复记录 SELECT DISTINCT sal FROM emp;
-* 给列添加别名：SELECT *,sal+IFNULL(comm,0) AS total FROM emp;将sal和comm列求和，如果comm为空，就转换为0;别名叫total
-* 排序： SELECT *FROM stu ORDER BY age ASC;升序排列ASC，降序排列 DESC;
+* 给列添加别名：SELECT *,sal+IFNULL(comm,0) AS total FROM emp;//将sal和comm列求和，如果comm为空，就转换为0;别名叫total
+* 排序： SELECT *FROM stu ORDER BY age ASC;//升序排列ASC，降序排列 DESC;
 * 聚合函数：SELECT COUNT(*) AS cnt FROM emp;//查询表中记录数量<br>
            > SELECT COUNT(comm) cnt FROM emp;//统计comm列非空的行数
 * 分组查询：SELECT depno,COUNT(*) FROM emp GROUP BY depno;//按部门分组查询每个部门人数
-* LIMIT子句： SELECT *FROM emp LIMIT 3,10; 查询10条记录，从第三行开始;
+* LIMIT子句： SELECT *FROM emp LIMIT 3,10;// 查询10条记录，从第三行开始;
 * 其他，比如完整性约束。
 ***
