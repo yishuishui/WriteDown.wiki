@@ -26,6 +26,17 @@
     }
 }
 ```
+* 二分搜索树的基本方法
+``` java
+//BST树的元素个数
+public int getSize(){
+    return this.size;
+}
+//BST树是否为空
+public boolean isEmpty(){
+    return this.size==0;
+}
+```
 * 添加节点
 ``` java
 
