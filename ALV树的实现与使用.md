@@ -173,61 +173,60 @@ public void removeElement(K key){
         removeElement(root,key);
     }
 
-    private Node removeElement(Node node,K key){
-        if(node==null)
+    private Node removeElement(Node node,K key) {
+        if (node == null)
             return null;
         Node retNode;
-        if(key.compareTo(node.key)<0){
-            node.left=removeElement(node.left,key);
-            retNode =node;
-        }
-        else if(key.compareTo(node.key)>0){
-            node.right = removeElement(node.right,key);
+        if (key.compareTo(node.key) < 0) {
+            node.left = removeElement(node.left, key);
             retNode = node;
-        }
-        else{//要删除的是这个根节点
+        } else if (key.compareTo(node.key) > 0) {
+            node.right = removeElement(node.right, key);
+            retNode = node;
+        } else {//要删除的是这个根节点
             //如果待删除的节点的左节点为空
-            if(node.left==null){
+            if (node.left == null) {
                 Node rightNode = node.right;
-                node.right=null;
+                node.right = null;
                 size--;
                 return rightNode;
             }
             //待删除节点右节点为空
-            else if(node.right==null){
+            else if (node.right == null) {
                 Node leftNode = node.left;
-                node.left=null;
+                node.left = null;
                 size--;
                 return leftNode;
-            }
-            else{//待删除节点左右节点不为空
+            } else {//待删除节点左右节点不为空
                 Node successor = minElement(node.right);
-                successor.right=removeElement(node.right,successor.key);
+                successor.right = removeElement(node.right, successor.key);
                 size++;//上面删除了节点的右边最小节点
-                successor.left=node.left;
-                node.left=node.right=null;
+                successor.left = node.left;
+                node.left = node.right = null;
                 size--;//node节点删除，size--
                 return successor;
             }
-            //更新height值
-            retNode.height = 1+Math.max(getHeight(retNode.left),getHeight(retNode.right));
-            //计算平衡因子
-            int BalanceFactor =getBalanceFactor(retNode);
-            //维护平衡
-            if(BalanceFactor<-1&&getBalanceFactor(retNode.right)<=0)//RR
-                return LeftRotate(retNode);
-            if(BalanceFactor>1&&getBalanceFactor(retNode.left)>=0)//LL
-                return RightRotate(retNode);
-            if(BalanceFactor>1&&getBalanceFactor(retNode.left)<0)//LR
-            {
-                retNode.left = LeftRotate(retNode.left);
-                return RightRotate(retNode);
-            }
-            if(BalanceFactor<-1&&getBalanceFactor(retNode.right)>0) {//RL
-                retNode.right = RightRotate(retNode.right);
-                return LeftRotate(retNode);
-            }
         }
+        //更新height值
+        retNode.height = 1 + Math.max(getHeight(retNode.left), getHeight(retNode.right));
+        //计算平衡因子
+        int BalanceFactor = getBalanceFactor(retNode);
+        //维护平衡
+        if (BalanceFactor < -1 && getBalanceFactor(retNode.right) <= 0)//RR
+            return LeftRotate(retNode);
+        if (BalanceFactor > 1 && getBalanceFactor(retNode.left) >= 0)//LL
+            return RightRotate(retNode);
+        if (BalanceFactor > 1 && getBalanceFactor(retNode.left) < 0)//LR
+        {
+            retNode.left = LeftRotate(retNode.left);
+            return RightRotate(retNode);
+        }
+        if (BalanceFactor < -1 && getBalanceFactor(retNode.right) > 0) {//RL
+            retNode.right = RightRotate(retNode.right);
+            return LeftRotate(retNode);
+        }
+
+        return retNode;
     }
 ```
 * 总结
